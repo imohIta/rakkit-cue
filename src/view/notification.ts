@@ -1,3 +1,4 @@
+import { Rakkit } from "../rakkit/bridge"
 import { id } from "../utils/dom"
 import { getLobbyUrl } from "../network/client/constants"
 import { t } from "../utils/i18n"
@@ -316,6 +317,11 @@ export class Notification {
         globalThis.location.reload()
         break
       case "lobby":
+        // Rakkit: inside a Rakkit page, leaving the table is the page's job.
+        if (Rakkit.embedded()) {
+          Rakkit.post({ type: "exit" })
+          break
+        }
         globalThis.location.href = getLobbyUrl(
           new URLSearchParams(globalThis.location.search).get("tournamentId") ??
             undefined

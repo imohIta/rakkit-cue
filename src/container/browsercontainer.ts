@@ -31,6 +31,8 @@ import { ResumeHandler } from "./resumehandler"
 import { t } from "../utils/i18n"
 import { TableConfig } from "../view/tableconfig"
 import { VERSION } from "../utils/version"
+import { Rakkit } from "../rakkit/bridge"
+import { RakkitScoreReporter } from "../rakkit/reporter"
 
 /**
  * Integrate game container into HTML page
@@ -204,7 +206,9 @@ export class BrowserContainer {
     this.container.notify({
       type: "Info",
       title: this.ruletype,
-      subtext: `Playing vs 🦞 ${this.botName}`,
+      subtext: Rakkit.param("level")
+        ? `Playing the computer (${Rakkit.param("level")})`
+        : `Playing vs 🦞 ${this.botName}`,
       extra: "You first",
     } as const)
   }
@@ -220,7 +224,8 @@ export class BrowserContainer {
 
   onAssetsReady() {
     console.log(`${this.playername} assets ready`)
-    const scoreReporter = new ScoreReporter()
+    // Rakkit: results go to the page the game runs in, not to a scoreboard.
+    const scoreReporter = new RakkitScoreReporter()
 
     if (this.botMode) {
       this.initBotMode(scoreReporter)
@@ -254,6 +259,8 @@ export class BrowserContainer {
 
     // trigger animation loops
     this.container.animate(performance.now())
+
+    Rakkit.post({ type: "ready" })
 
     // Expose container for debugging/playwright verification
     globalThis.container = this.container

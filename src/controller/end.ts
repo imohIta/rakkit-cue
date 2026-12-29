@@ -8,6 +8,7 @@ import { BreakEvent } from "../events/breakevent"
 import { Replay } from "./replay"
 import { isFirstShot } from "../utils/utils"
 import { HiScoreUploader } from "../utils/hiscore"
+import { Rakkit } from "../rakkit/bridge"
 
 async function submitResults(
   container: Container,
@@ -132,6 +133,15 @@ export class End extends Controller {
 
     const wasBotWin = !this.result && Session.isBotMode()
     if (wasBotWin) {
+      // Rakkit: a game the computer won is still a result worth keeping.
+      Rakkit.post({
+        type: "result",
+        result: {
+          ruleType: this.container.rules.rulename,
+          bot: true,
+          won: false,
+        },
+      })
       return
     }
 

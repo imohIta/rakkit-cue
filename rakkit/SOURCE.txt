@@ -1,0 +1,19 @@
+Rakkit cue game
+===============
+
+This game is a modified version of "billiards" by tailuge
+(https://github.com/tailuge/billiards), free software released under the
+GNU General Public License, version 3. The licence is in LICENSE.txt beside
+this file.
+
+Rakkit's changes: results and training attempts are reported to the Rakkit
+page the game runs in; the calls to the original game's servers were removed;
+skill levels were added for the computer opponent; and a training mode sets
+out practice scenarios.
+
+The complete source code of this version, including Rakkit's changes, is
+published at:
+
+  SOURCE_URL_TO_BE_SET
+
+You may copy, change and share it under the same licence.

@@ -7,9 +7,16 @@ import { Drill } from "./drill"
 import { Sagu } from "./sagu"
 import { Reveal } from "./reveal"
 import { Libre } from "./libre"
+import { createDrill } from "../../rakkit/drill"
+import { scenarioFromUrl } from "../../rakkit/scenario"
 
 export class RuleFactory {
   static create(ruletype, container): Rules {
+    // Rakkit: a training scenario in the address replaces the game's rules.
+    const scenario = scenarioFromUrl()
+    if (scenario) {
+      return createDrill(ruletype, container, scenario)
+    }
     switch (ruletype) {
       case "threecushion":
         return new ThreeCushion(container)

@@ -21,6 +21,7 @@ import { isFirstShot } from "../../utils/utils"
 import { BotShotContext, BotStrategy } from "./botstrategy"
 import { ClawBreak } from "./strategies/clawbreak"
 import { TheFarJaw } from "./strategies/thefarjaw"
+import { RakkitBot, botLevelFromUrl } from "../../rakkit/bot"
 
 class BotContainer {
   table
@@ -63,7 +64,14 @@ export class BotEventHandler {
     this.calculator = new AimCalculator()
     const botName =
       new URLSearchParams(globalThis.location.search).get("bot") ?? "ClawBreak"
-    this.strategy = botName === "TheFarJaw" ? new TheFarJaw() : new ClawBreak()
+    // Rakkit: a `level` in the address picks the computer opponent's skill.
+    const level = botLevelFromUrl()
+    if (level) {
+      this.strategy = new RakkitBot(level)
+    } else {
+      this.strategy =
+        botName === "TheFarJaw" ? new TheFarJaw() : new ClawBreak()
+    }
     this.botRules = RuleFactory.create(
       container.rules.rulename,
       new BotContainer(container)

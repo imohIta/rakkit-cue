@@ -1,3 +1,5 @@
+import { Rakkit } from "../rakkit/bridge"
+
 export interface HiScoreUpload {
   playername: string
   ruletype: string
@@ -24,6 +26,8 @@ export class HiScoreUploader {
   }
 
   static upload(candidate: HiScoreUpload): void {
+    // Rakkit: high breaks are not sent to the original game's scoreboard.
+    if (Rakkit.offline) return
     if (!this.qualifies(candidate)) return
 
     const hiscore = new URL(candidate.url)

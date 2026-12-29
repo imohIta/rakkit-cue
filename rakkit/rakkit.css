@@ -1,0 +1,20 @@
+/* Rakkit's changes to the look of the game page. */
+html,
+body {
+  margin: 0;
+  background: #0b0d0c;
+  overscroll-behavior: none;
+}
+
+/* Parts of the original game that Rakkit does not use: its lobby, chat,
+   sharing to its own site, its help panel and the bot's debug log. */
+#botDebugOverlay,
+#comment,
+#share,
+#help,
+#diagram,
+#analysis,
+.chatarea,
+#inputTextDiv {
+  display: none !important;
+}

@@ -1,3 +1,5 @@
+import { Rakkit } from "../rakkit/bridge"
+
 // Identity params name the person who recorded the game. They must not be
 // stored in a shared link, or the name shows up for every watcher.
 const IDENTITY_PARAMS = ["userName", "userId"]
@@ -23,6 +25,10 @@ export function shorten(url, action) {
       .replaceAll("!", "%21")
       .replaceAll("*", "%2A")
   )
+  // Rakkit: links are not sent to an outside shortening service.
+  if (Rakkit.offline) {
+    return action(url)
+  }
   console.log("Shortening url")
   const endpoint = "https://scoreboard-tailuge.vercel.app/api/shorten"
   fetch(endpoint, {
