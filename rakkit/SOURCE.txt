@@ -14,6 +14,6 @@ out practice scenarios.
 The complete source code of this version, including Rakkit's changes, is
 published at:
 
-  SOURCE_URL_TO_BE_SET
+  https://github.com/imohIta/rakkit-cue/tree/rakkit
 
 You may copy, change and share it under the same licence.
