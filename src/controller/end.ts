@@ -131,6 +131,21 @@ export class End extends Controller {
     this.container.lobbyIndicator.setTableId(undefined)
     this.container.lobbyIndicator.scheduleLeave(LOBBY_LEAVE_DELAY_MS)
 
+    if (Rakkit.match() && this.result) {
+      // Rakkit: in a match each player's game reports how it ended for them,
+      // and Rakkit records a winner only when the two agree.
+      const won = MatchResultHelper.isWinner(this.result)
+      Rakkit.post({
+        type: "result",
+        result: {
+          won,
+          winnerScore: this.result.winnerScore,
+          loserScore: this.result.loserScore,
+          ruleType: this.container.rules.rulename,
+        },
+      })
+    }
+
     const wasBotWin = !this.result && Session.isBotMode()
     if (wasBotWin) {
       // Rakkit: a game the computer won is still a result worth keeping.

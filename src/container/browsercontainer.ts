@@ -33,6 +33,7 @@ import { TableConfig } from "../view/tableconfig"
 import { VERSION } from "../utils/version"
 import { Rakkit } from "../rakkit/bridge"
 import { RakkitScoreReporter } from "../rakkit/reporter"
+import { RakkitRelay } from "../rakkit/relay"
 
 /**
  * Integrate game container into HTML page
@@ -153,7 +154,8 @@ export class BrowserContainer {
       (this.drillMode || this.analysisMode) && this.ruletype === "threecushion"
         ? "threecushion-drill"
         : this.ruletype
-    const isSinglePlayer = !this.wss && !this.botMode && !this.replay
+    const isSinglePlayer =
+      !this.wss && !this.botMode && !this.replay && !Rakkit.match()
     const config: ContainerConfig = {
       element: this.canvas3d,
       log: console.log,
@@ -214,7 +216,10 @@ export class BrowserContainer {
   }
 
   private initMultiplayer(scoreReporter: ScoreReporter) {
-    this.messageRelay = new MessagingMessageRelay()
+    // Rakkit: a game against another player travels through the Rakkit page.
+    this.messageRelay = Rakkit.match()
+      ? new RakkitRelay()
+      : new MessagingMessageRelay()
     this.container = this.createContainer(scoreReporter)
     this.container.init()
     if (this.wss && !this.replay && !this.spectator) {
@@ -378,6 +383,23 @@ export class BrowserContainer {
           })
         )
       }
+    }
+
+    if (this.messageRelay instanceof RakkitRelay) {
+      const relay = this.messageRelay
+      relay.subscribe(this.tableId, (e) => {
+        this.netEvent(e)
+      })
+      await relay.bothJoined()
+      if (!this.first) {
+        this.broadcast(
+          new BeginEvent({
+            ruletype: this.ruletype,
+            tableSize: TableConfig.tableSizeFromUrl(),
+          })
+        )
+      }
+      return
     }
 
     if (this.replay) {

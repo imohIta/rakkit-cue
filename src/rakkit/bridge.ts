@@ -9,6 +9,10 @@ export type RakkitMessage =
   | { type: "attempt"; attempt: number; success: boolean; made: number }
   | { type: "drill-complete"; attempts: number; made: number }
   | { type: "exit" }
+  /** One piece of a two-player game's traffic, for the other player's page. */
+  | { type: "net"; frame: unknown }
+  /** The two games can no longer agree on the table; the match cannot go on. */
+  | { type: "broken" }
 
 export class Rakkit {
   /** This build never calls the original game's servers. */
@@ -29,6 +33,11 @@ export class Rakkit {
       { source: "rakkit-cue", ...message },
       globalThis.location.origin
     )
+  }
+
+  /** Whether this is a game against another Rakkit player. */
+  static match(): boolean {
+    return Rakkit.param("match") !== null
   }
 
   static param(name: string): string | null {

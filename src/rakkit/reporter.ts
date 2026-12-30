@@ -8,6 +8,10 @@ import { Rakkit } from "./bridge"
  */
 export class RakkitScoreReporter extends ScoreReporter {
   override async submitMatchResult(result: MatchResult): Promise<void> {
+    if (Rakkit.match()) {
+      // Both players report a match themselves when the game ends (see End).
+      return
+    }
     Rakkit.post({
       type: "result",
       result: {

@@ -27,6 +27,7 @@ import { Hud } from "../view/hud"
 import { NotificationEvent } from "../events/notificationevent"
 import { LobbyIndicator } from "../view/lobbyindicator"
 import { MessageRelay } from "../network/client/messagerelay"
+import { Rakkit } from "../rakkit/bridge"
 import { ScoreReporter } from "../network/client/scorereporter"
 import {
   Notification,
@@ -698,7 +699,8 @@ export class Container {
         !Session.isSpectator()
       const showConcede = !this.replayMode && !Session.isSpectator()
       this.menu?.setConcedeVisible(showConcede)
-      this.comment?.setVisible(isTwoPlayer)
+      // Rakkit: no chat between players in a Rakkit match.
+      this.comment?.setVisible(isTwoPlayer && !Rakkit.match())
 
       this.controller.onFirst()
       this.updateCueHit(controller)
